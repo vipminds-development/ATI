@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ATI Design System
+   Dominant: Marine (evolved from ATI's existing blue — deepened
+   for authority). Accent: Copper, used sparingly.
+   ============================================================ */
+
+@theme {
+  /* --- Marine: the dominant brand color --- */
+  --color-marine-50: #f2f7fa;
+  --color-marine-100: #e2edf4;
+  --color-marine-200: #c3dbe9;
+  --color-marine-300: #96bed6;
+  --color-marine-400: #629bbe;
+  --color-marine-500: #3f7ba3;
+  --color-marine-600: #316289;
+  --color-marine-700: #2a4f6f;
+  --color-marine-800: #24425c;
+  --color-marine-900: #1c3346;
+  --color-marine-950: #0e1e2b;
+
+  /* --- Copper: the single accent. Flourishes only. --- */
+  --color-copper-50: #fdf6ee;
+  --color-copper-100: #f8e8d3;
+  --color-copper-200: #efcda3;
+  --color-copper-300: #e4ac6c;
+  --color-copper-400: #d98d43;
+  --color-copper-500: #c87328;
+  --color-copper-600: #ab5a20;
+  --color-copper-700: #8c451e;
+
+  /* --- Neutrals, warm-tinted so they sit with the copper --- */
+  --color-ink: #14181c;
+  --color-muted: #5b6875;
+  --color-line: #e4e9ee;
+  --color-paper: #fbfcfd;
+  --color-sand: #f6f4f0;
+
+  /* --- Type --- */
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Radii: soft and flowing, never sharp --- */
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  /* --- Shadows: soft and tinted, never hard black --- */
+  --shadow-soft: 0 1px 2px rgba(28, 51, 70, 0.04),
+    0 8px 24px -8px rgba(28, 51, 70, 0.10);
+  --shadow-lift: 0 2px 4px rgba(28, 51, 70, 0.05),
+    0 18px 40px -12px rgba(28, 51, 70, 0.18);
+
+  /* --- Easing --- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: var(--color-copper-200);
+    color: var(--color-marine-950);
+  }
+
+  /* Focus ring — visible, on-brand, keyboard-only */
+  :focus-visible {
+    outline: 2px solid var(--color-copper-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Section rhythm */
+  .shell {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Eyebrow label — small caps tracking, copper. The one place
+     we allow uppercase; buttons stay normal-case. */
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-copper-600);
+  }
+
+  .eyebrow-light {
+    color: var(--color-copper-300);
+  }
+
+  /* Display headline */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  /* Buttons — normal case, medium weight, generous radius */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.8125rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    transition: all 0.35s var(--ease-out-soft);
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--color-marine-800);
+    color: #fff;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-marine-900);
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-marine-800);
+    border: 1px solid var(--color-marine-200);
+  }
+
+  .btn-ghost:hover {
+    background: var(--color-marine-50);
+    border-color: var(--color-marine-300);
+  }
+
+  .btn-on-dark {
+    background: #fff;
+    color: var(--color-marine-900);
+  }
+
+  .btn-on-dark:hover {
+    background: var(--color-marine-50);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost-on-dark {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  .btn-ghost-on-dark:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* Card — thin tinted border + soft shadow, never hard rules */
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.4s var(--ease-out-soft),
+      transform 0.4s var(--ease-out-soft),
+      border-color 0.4s var(--ease-out-soft);
+  }
+
+  .card-hover:hover {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-3px);
+    border-color: var(--color-marine-200);
+  }
+
+  /* Copper underline flourish under a display word. A thin rule rather than
+     a highlighter swipe — reads the same on light and dark, and stays on the
+     restrained side of decorative. */
+  .flourish {
+    position: relative;
+    display: inline-block;
+  }
+
+  .flourish::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.02em;
+    height: 0.075em;
+    min-height: 2px;
+    background: var(--color-copper-400);
+    border-radius: 9999px;
+  }
+}
+
+/* Marquee — seamless infinite scroll */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 48s linear infinite;
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+/* Slow drift for the hero route arcs */
+@keyframes arc-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-14px, 8px, 0);
+  }
+}
+
+.arc-drift {
+  animation: arc-drift 26s ease-in-out infinite;
+}
+
+@keyframes dash-travel {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+.dash-travel {
+  animation: dash-travel 30s linear infinite;
+}
+
+/* Respect reduced-motion across the board */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
