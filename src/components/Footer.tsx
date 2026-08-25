@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Img from "./Img";
+import Logo from "./Logo";
 import { company, footerNav, affiliations } from "@/lib/content";
 import { affiliationLogos } from "@/lib/images";
 
@@ -9,14 +10,7 @@ export default function Footer() {
       <div className="shell py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>
-            <div className="flex items-baseline gap-2.5">
-              <span className="font-display text-2xl leading-none tracking-tight text-marine-900">
-                ATI
-              </span>
-              <span className="text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted">
-                American Trading
-              </span>
-            </div>
+            <Logo className="h-11 text-marine-900" />
 
             <p className="mt-5 max-w-sm text-[0.9375rem] leading-relaxed text-muted">
               {company.description}

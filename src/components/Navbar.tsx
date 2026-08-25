@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import Logo from "./Logo";
 import { nav, type NavItem } from "@/lib/content";
 
 export default function Navbar() {
@@ -62,23 +63,15 @@ export default function Navbar() {
       <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
         <Link
           href="/"
-          className="flex items-baseline gap-2.5"
+          className="flex items-center"
           aria-label="American Trading International — home"
         >
-          <span
-            className={`font-display text-2xl leading-none tracking-tight transition-colors duration-500 ${
+          <Logo
+            label={null}
+            className={`h-8 transition-colors duration-500 sm:h-9 ${
               transparent ? "text-white" : "text-marine-900"
             }`}
-          >
-            ATI
-          </span>
-          <span
-            className={`hidden text-[0.6875rem] font-medium uppercase tracking-[0.16em] transition-colors duration-500 sm:block ${
-              transparent ? "text-white/60" : "text-muted"
-            }`}
-          >
-            American Trading
-          </span>
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
